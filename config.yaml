@@ -1,0 +1,76 @@
+datasets:
+  - pneumoniamnist
+  - breastmnist
+  - bloodmnist
+
+clinical_positive_class:
+  pneumoniamnist: 1  # 1: pneumonia, 0: normal
+  breastmnist: 0     # 0: malignant, 1: normal/benign
+
+disable_hflip_datasets:
+  - pneumoniamnist
+
+image_size: 224
+
+models:
+  - resnet18
+  - densenet121
+  - convnext_tiny
+
+seeds:
+  - 42
+  - 123
+  - 2026
+
+split_seed: 0
+val_select_ratio: 0.15
+cal_ts_ratio: 0.35
+
+breastmnist_split:
+  train: 0.60
+  val_select: 0.15
+  cal_ts: 0.10
+  cal_cp: 0.15
+
+training:
+  epochs: 25
+  batch_size: 32
+  grad_accum_steps: 1
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  patience: 6
+  num_workers: 4
+  use_amp: true
+
+safety:
+  ece_bins: 10
+  conformal_alphas:
+    - 0.05
+    - 0.10
+  coverage_targets:
+    - 1.0
+    - 0.9
+    - 0.8
+    - 0.7
+  hcwr_thresholds:
+    - 0.70
+    - 0.80
+    - 0.90
+    - 0.95
+  matched_coverage: 0.80
+  bootstrap_resamples: 1000
+  permutation_flips: 10000
+  temp_bounds:
+    - 0.1
+    - 10.0
+
+paths:
+  data_dir: "data"
+  checkpoints_dir: "results/checkpoints"
+  logits_dir: "results/logits"
+  tables_dir: "results/tables"
+  artifacts_dir: "results/artifacts"
+  figures_dir: "results/figures"
+  handoff_dir: "results/handoff"
+  smoke_test_dir: "results/smoke_test"
