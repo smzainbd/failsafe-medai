@@ -1,4 +1,4 @@
-"""Compile verified tables, metadata, citations, and AI disclosure into results/handoff/."""
+"""Compile verified tables, metadata, and citations into results/handoff/."""
 
 from __future__ import annotations
 
@@ -324,7 +324,7 @@ def main() -> None:
 
     lines.extend([
         "",
-        "## 6. Required Citations & World Scientific AI Disclosure",
+        "## 6. Required Citations",
         "### Datasets",
         "- Yang, J., Shi, R., Wei, D., Liu, Z., Zhao, L., Ke, B., Pfister, H., & Ni, B. (2023). *MedMNIST v2—A large-scale lightweight benchmark for 2D and 3D biomedical image classification*. Scientific Data, 10, 41.",
         "- Doerrich, S., Di Salvo, F., Brockmann, J., & Ledig, C. (2025). *Rethinking model prototyping through the MedMNIST+ dataset collection*. Scientific Reports, 15, 7669 (arXiv:2404.15786).",
@@ -343,10 +343,6 @@ def main() -> None:
         "- Angelopoulos, A. N., & Bates, S. (2023). *Conformal prediction: A gentle introduction*. Foundations and Trends in Machine Learning, 16(4), 494–591. (Finite-sample conformal coverage guarantees & Beta distribution)",
         "- Hendrycks, D., & Dietterich, T. (2019). *Benchmarking neural network robustness to common corruptions and perturbations*. International Conference on Learning Representations (ICLR). (Acquisition-hazard corruptions)",
         "- Di Salvo, F., Doerrich, S., & Ledig, C. (2024). *MedMNIST-C: Comprehensive benchmark and improved classifier robustness by simulating realistic image corruptions*. arXiv:2406.17536. (MedMNIST corruption benchmarking)",
-        "",
-        "### Declaration of AI Use (World Scientific Policy Template)",
-        "- Place a dedicated **Declaration of AI Use** section in the chapter introduction/preface or immediately preceding References per World Scientific volume guidelines:",
-        "- *During the preparation of this work, the author(s) used [Coding/Experiment Agent Name & Version] to assist with code implementation, automated verification, and experiment execution, and [LLM Name & Version, e.g., Google Gemini] to assist with manuscript drafting and language editing. The human author(s) designed the methodology, audited the code and statistical metrics, independently verified all logged experimental outputs, figures, and references, critically revised the manuscript, and assume full responsibility for the content and integrity of the publication.*",
     ])
 
     md_path = dirs["handoff"] / "CHAPTER_HANDOFF_REPORT.md"

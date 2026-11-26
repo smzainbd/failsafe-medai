@@ -10,4 +10,6 @@ Experimental benchmark for safety-critical diagnostic AI: post-hoc temperature s
 - `tests/`: Offline unit tests validating mathematical identities, tie-invariance, schema checks, and edge cases.
 - `results/`: All generated outputs organized into `checkpoints/`, `logits/`, `tables/`, `artifacts/`, `figures/`, `handoff/`, and `smoke_e2e/`.
 
+## Quick Start
 
+See [SETUP.md](SETUP.md) for environment setup (`uv venv --python 3.12 --seed` + PyTorch `cu128`/`cu130` for RTX 5060 `sm_120`), end-to-end smoke testing, and resumable execution.

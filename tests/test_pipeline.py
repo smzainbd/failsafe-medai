@@ -539,7 +539,7 @@ def test_export_handoff_strict_json_and_report_contents(tmp_path: Path, monkeypa
     assert "374/93/62/95" in report_md
     assert "LAC Min-Class Cov (α=0.10)" in report_md
     assert "Guo, C." in report_md and "Geifman, Y." in report_md and "Doerrich, S." in report_md
-    assert "Declaration of AI Use" in report_md
+    assert "## 6. Required Citations" in report_md
 
     v_lines = (dirs["handoff"] / "verification_report.txt").read_text(encoding="utf-8").strip().splitlines()
     assert v_lines[-1] == "PIPELINE PLUMBING & SCHEMA CHECK: PASS"
