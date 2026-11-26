@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -210,13 +209,21 @@ def make_fig3_stress_test(cfg, dirs) -> None:
         ax.set_ylim(-0.02, 1.05)
         ax.grid(alpha=0.25)
 
-    axes[0, 0].legend(loc="lower left", fontsize=7.8, frameon=True)
     axes[1, 0].set_xlabel("Corruption Severity")
     axes[1, 1].set_xlabel("Corruption Severity")
     axes[0, 0].set_ylabel("Metric Value [0–1]")
     axes[1, 0].set_ylabel("Metric Value [0–1]")
-    fig.suptitle(f"{DS_LABELS.get(ds, ds)} Acquisition-Hazard Stress-Test", y=1.01, fontsize=12)
-    fig.tight_layout()
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=3,
+        frameon=True,
+        fontsize=8.8,
+    )
+    fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.93])
     for ext in ("png", "pdf"):
         fig.savefig(dirs["figures"] / f"fig3_corruption_stress_test.{ext}", bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -232,10 +239,6 @@ def make_fig4_triage_grid(dirs) -> None:
         sets = q["set_sizes"]
         valid_mask = q["valid_mask"] if "valid_mask" in q else np.ones(len(imgs), dtype=bool)
         label_names = [str(x) for x in q["label_names"]] if "label_names" in q else None
-        ds_name = str(q["dataset"][0]) if "dataset" in q else "pneumoniamnist"
-        model_name = str(q["model"][0]) if "model" in q else ""
-        seed_val = int(q["seed"][0]) if "seed" in q else None
-        selection_rules = str(q["selection_rules"][0]) if "selection_rules" in q else ""
 
     n_rows = max(1, len(imgs) // 4)
     row_titles = [
@@ -251,7 +254,7 @@ def make_fig4_triage_grid(dirs) -> None:
             return label_names[i]
         return str(i)
 
-    fig_h = 8.6 if n_rows == 3 else 11.6
+    fig_h = 8.4 if n_rows == 3 else 11.0
     fig, axes = plt.subplots(n_rows, 4, figsize=(12.0, fig_h))
     if n_rows == 1:
         axes = axes[None, :]
@@ -285,16 +288,7 @@ def make_fig4_triage_grid(dirs) -> None:
         if i % 4 == 0:
             ax.set_ylabel(row_titles[i // 4], fontsize=9.0, fontweight="bold")
 
-    ds_disp = DS_LABELS.get(ds_name, ds_name)
-    m_disp = MODEL_LABELS.get(model_name, model_name)
-    seed_txt = f", seed {seed_val}" if seed_val is not None else ""
-    fig.suptitle(f"{ds_disp} Triage & Failure-Mode Examples ({m_disp}{seed_txt})", fontsize=12, y=0.99)
-    if selection_rules:
-        wrapped = textwrap.fill(selection_rules, width=128)
-        fig.text(0.5, 0.006, wrapped, ha="center", va="bottom", fontsize=7.5, color="#333333")
-        fig.tight_layout(rect=[0.0, 0.045, 1.0, 0.955])
-    else:
-        fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
+    fig.tight_layout()
 
     for ext in ("png", "pdf"):
         fig.savefig(dirs["figures"] / f"fig4_triage_case_grid.{ext}", bbox_inches="tight", dpi=300)
